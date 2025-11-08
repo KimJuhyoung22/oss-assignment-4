@@ -1,0 +1,64 @@
+{
+  "players": [
+    {
+      "name": "Lionel Messi",
+      "birthYear": 1987,
+      "team": "Inter Miami",
+      "id": "1"
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "birthYear": 1985,
+      "team": "Al Nassr",
+      "id": "2"
+    },
+    {
+      "id": "3",
+      "name": "Kylian Mbappé",
+      "birthYear": 1998,
+      "team": "Real Madrid"
+    },
+    {
+      "id": "4",
+      "name": "Erling Haaland",
+      "birthYear": 2000,
+      "team": "Manchester City"
+    },
+    {
+      "id": "5",
+      "name": "Kevin De Bruyne",
+      "birthYear": 1991,
+      "team": "SSC Napoli"
+    },
+    {
+      "id": "7",
+      "name": "Robert Lewandowski",
+      "birthYear": 1988,
+      "team": "FC Barcelona"
+    },
+    {
+      "id": "8",
+      "name": "Son Heung-min",
+      "birthYear": 1992,
+      "team": "LA FC"
+    },
+    {
+      "id": "9",
+      "name": "Luka Modrić",
+      "birthYear": 1985,
+      "team": "AC Milan"
+    },
+    {
+      "id": "10",
+      "name": "Harry Kane",
+      "birthYear": 1993,
+      "team": "Bayern Munich"
+    },
+    {
+      "id": "e20a",
+      "name": "Lee Kang-in",
+      "birthYear": 2001,
+      "team": "Paris Saint-Germain"
+    }
+  ]
+}

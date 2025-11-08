@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soccer Player CRUD Service</title>
+</head>
+<body>
+    <h2>축구선수 데이터</h2>
+
+    <div id="controls">
+        <button id="btnGet">선수데이터 가져오기</button><br>
+
+        <input type="text" id="name" placeholder="name" style="width: 80px;">
+        <input type="number" id="birthYear" placeholder="birthYear" style="width: 80px;">
+        <input type="text" id="team" placeholder="team" style="width: 80px;">
+        <button id="btnAdd">선수데이터 추가</button>
+        <br><br>
+
+        <input type="number" id="playerId" placeholder="id" style="width: 80px;">
+        <button id="btnUpdate">선수데이터 수정</button>
+        <button id="btnDelete">선수데이터 삭제</button>
+    </div>
+
+    <div id="contents"></div>
+
+    <script>
+        window.onload = function () {
+            let btnGet = document.getElementById("btnGet");
+            let btnAdd = document.getElementById("btnAdd");
+            btnGet.addEventListener("click", getPlayers);
+            btnAdd.addEventListener("click", postData);
+
+            let btnUpdate = document.getElementById("btnUpdate");
+            let btnDelete = document.getElementById("btnDelete");
+            btnUpdate.addEventListener("click", updateData);
+            btnDelete.addEventListener("click", deleteData);
+        };
+
+        function getPlayers() {
+            let contents = document.getElementById("contents");
+            const xhr = new XMLHttpRequest();
+
+            xhr.open("GET", "http://localhost:3000/players");
+            xhr.setRequestHeader("content-type", "application/json");
+            xhr.send();
+
+            xhr.onload = () => {
+                if (xhr.status === 200) {
+                const res = JSON.parse(xhr.response);
+                contents.innerHTML = makeList(res);
+                } else {
+                console.log(xhr.status, xhr.statusText);
+                }
+            };
+        }
+
+        function makeList(data) {
+            let str = "<ul>";
+            for (let key in data) {
+                str += "<li>" + data[key].name + " (" + data[key].birthYear + ", " + data[key].team + ")</li>";
+            }
+            str += "</ul>";
+            return str;
+        }
+
+        function postData() {
+            let contents = document.getElementById("contents");
+            let name = document.getElementById("name");
+            let birthYear = document.getElementById("birthYear");
+            let team = document.getElementById("team");
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "http://localhost:3000/players");
+            xhr.setRequestHeader("content-type", "application/json; charset=UTF-8")
+            const data = { name: name.value, birthYear: Number(birthYear.value), team: team.value };
+
+            xhr.send(JSON.stringify(data));
+            xhr.onload = () => {
+                if (xhr.status === 201) {
+                    name.value = "";
+                    birthYear.value = "";
+                    team.value = "";
+                    const res = JSON.parse(xhr.response);
+                    getPlayers();
+                } else {
+                    console.log(xhr.status, xhr.statusText);
+                }
+            }
+        }
+
+        function updateData() {
+            let id = document.getElementById("playerId").value;
+            let name = document.getElementById("name");
+            let birthYear = document.getElementById("birthYear");
+            let team = document.getElementById("team");
+
+            const xhr = new XMLHttpRequest();
+            xhr.open("PUT", "http://localhost:3000/players/" + id);
+            xhr.setRequestHeader("content-type", "application/json; charset=UTF-8");
+            const data = { name: name.value, birthYear: Number(birthYear.value), team: team.value };
+            xhr.send(JSON.stringify(data));
+
+            xhr.onload = () => {
+                if (xhr.status === 200) {
+                    const res = JSON.parse(xhr.response);
+                    console.log(res);
+                    getPlayers();
+                } else {
+                    console.log(xhr.status, xhr.statusText);
+                }
+            };
+        }
+
+        function deleteData() {
+            let id = document.getElementById("playerId").value;
+            
+            const xhr = new XMLHttpRequest();
+            xhr.open("DELETE", "http://localhost:3000/players/" + id);
+            xhr.setRequestHeader("content-type", "application/json");
+            xhr.send();
+
+            xhr.onload = () => {
+                if (xhr.status === 200) {
+                    console.log("삭제 완료, id =", id);
+                    getPlayers();
+                } else {
+                    console.log(xhr.status, xhr.statusText);
+                }
+            };
+        }
+    </script>
+</body>
+</html>
